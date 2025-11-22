@@ -1,0 +1,31 @@
+{% extends 'app/base.html' %}
+{% block title %}Attendance of {{ student.first_name }}{% endblock %}
+{% block content %}
+<h2>Attendance of {{ student.first_name }} {{ student.last_name }}</h2>
+<table class="table table-striped">
+  <thead>
+    <tr>
+      <th>Date</th>
+      <th>Status</th>
+      <th>Marked By</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for att in attendances %}
+    <tr>
+      <td>{{ att.date }}</td>
+      <td>{{ att.get_status_display }}</td>
+      <td>
+        {% if att.marked_by %}
+            {{ att.marked_by.username }}
+        {% else %}
+            -
+        {% endif %}
+      </td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="3">No attendance records.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

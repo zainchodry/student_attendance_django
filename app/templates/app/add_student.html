@@ -1,0 +1,10 @@
+{% extends 'app/base.html' %}
+{% block title %}{{ student.first_name|default:"Add" }} Student{% endblock %}
+{% block content %}
+<h3>{{ student.first_name|default:"Add" }} Student</h3>
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button class="btn btn-success">Save</button>
+</form>
+{% endblock %}

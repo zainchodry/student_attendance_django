@@ -1,0 +1,30 @@
+{% extends 'app/base.html' %}
+{% block title %}Select Classroom{% endblock %}
+{% block content %}
+<h2>Select Classroom to Mark Attendance</h2>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Class Name</th>
+            <th>Teacher</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for classroom in classrooms %}
+        <tr>
+            <td>{{ classroom.name }}</td>
+            <td>{{ classroom.teacher.username|default:"Unassigned" }}</td>
+            <td>
+                <a href="{% url 'mark_attendance' classroom.id %}" class="btn btn-success btn-sm">
+                    Mark Attendance
+                </a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="3">No classrooms found. Please create one.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

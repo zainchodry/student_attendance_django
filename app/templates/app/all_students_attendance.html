@@ -1,0 +1,35 @@
+{% extends 'app/base.html' %}
+{% block title %}All Students Attendance{% endblock %}
+{% block content %}
+<h2>All Students Attendance</h2>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Roll</th>
+            <th>Name</th>
+            <th>Class</th>
+            <th>Attendance Records</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for student in students %}
+        <tr>
+            <td>{{ student.roll_number }}</td>
+            <td>{{ student.first_name }} {{ student.last_name }}</td>
+            <td>{{ student.classroom.name }}</td>
+            <td>
+                <ul>
+                {% for att in student.attendances.all|dictsortreversed:"date" %}
+                    <li>{{ att.date }} - {{ att.get_status_display }}</li>
+                {% empty %}
+                    <li>No attendance records</li>
+                {% endfor %}
+                </ul>
+            </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="4">No students found</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
